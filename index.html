@@ -1,0 +1,745 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Электроэнергетика (8)</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="1c73e57c-5871-81dd-b92e-c2e66a4e176a" class="page sans"><header><div class="page-header-icon undefined"><img class="icon" src="electricity.svg"/></div><h1 class="page-title" dir="auto">Электроэнергетика (8)</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81ef-aa81-c64d685b96bd" class="">В мире <strong>более 60% всей электроэнергии вырабатывается на тепловых электростанциях (ТЭС)</strong>, около 20% — на гидроэлектростанциях (ГЭС), около 17% — на атомных электростанциях (АЭС) и около 1% — на геотермальных, приливных, солнечных, ветровых электростанциях<br/></p></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81e8-b708-e3adb91e5384" class="image"><a href="image.png"><img style="width:408.0000305175781px" src="image.png"/></a><figcaption>Структура выработки электроэнергии в России похожа на общемировую.</figcaption></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8133-837c-f42db418cb84" class=""><br/>Но в разных странах мира структура электрогенерации очень разная:</p></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81ef-ab46-c8382b095cd0" class="image"><a href="image%201.png"><img style="width:708px" src="image%201.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-813b-9d4c-fae651a73573" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="1c73e57c-5871-81ba-9bab-ec8f49bc9ede" class=""><strong><span style="border-bottom:0.05em solid">Тепловая</span></strong></h2></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-810a-88c2-f8376c143425" class=""><strong><span style="border-bottom:0.05em solid">ТЭС </span></strong>- тепловая электростанция</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81b7-abc6-c8bdb1034b06" class=""><strong><span style="border-bottom:0.05em solid">ТЭЦ </span></strong>- теплоэлектроцентраль. Вырабатывают электроэнергию, а также тепло для бытовых нужд (например, горячую воду). Как правило, строится в черте крупных городов (горячую воду трудно транспортировать на большие расстояния). Небольшие по размеру.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-812a-ab2f-ef3ff7ad4d78" class=""><strong><span style="border-bottom:0.05em solid">ГРЭС </span></strong>- государственная районная электростанция. Как правило, крупные.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81c4-940d-f1c5638df41d" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8137-9181-e815379ab874" class=""><em><strong>Преимущества и недостатки теплоэнергетики по сравнению с другими видами энергетики?</strong></em></p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8120-adb9-db871c6abac5" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8119-a401-c8ab962c1e22" class=""><strong><span style="border-bottom:0.05em solid">Основные ресурсы:</span></strong><div class="indented"><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81af-825a-f4bf28db4022" class="numbered-list" start="1"><li>Уголь (в основном за счет таких стран, как Китай, Южная Корея, Индия)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8113-a14d-e9c348684811" class="numbered-list" start="2"><li>Газ</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81f9-b395-c9ad3caf528b" class="numbered-list" start="3"><li>Нефть (из нефти производят электроэнергию почти только в странах Персидского залива)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81ba-8a68-c6c8b9639838" class="numbered-list" start="4"><li>Солнце (Concentrating solar power tower PS10 в Андалусии)<div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81df-913c-d5b18f3d6d4c" class="image"><a href="image%202.png"><img style="width:480px" src="image%202.png"/></a></figure></div></li></ol></div></div></p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-814b-992b-c4b76f154690" class="">По сути, атомная энергетика тоже является тепловой, так как лопасти турбин крутит горячий пар. </p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-818b-89f8-c11c317f3d61" class="">2/3 мировой электроэнергетики - тепловая</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81fc-802a-e1e95ae7d077" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81d8-8a66-e88f8518d252" class=""><strong><span style="border-bottom:0.05em solid">Некоторые из крупнейших ТЭС в мире:</span></strong></p></div><div style="display:contents" dir="ltr"><table id="1c73e57c-5871-816f-9bc2-d143a7804878" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81c8-a5c1-f4e68e9d28dc"><th id="H@sD" class="simple-table-header-color simple-table-header" style="width:139.5px">Электростанция</th><th id="vz`]" class="simple-table-header-color simple-table-header">Где?</th><th id="Ww:K" class="simple-table-header-color simple-table-header">Какое топливо?</th><th id="Y;s&gt;" class="simple-table-header-color simple-table-header" style="width:155.3874969482422px">Установленная мощность, МВт</th><th id="D?B&gt;" class="simple-table-header-color simple-table-header">Интересное</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81c1-8245-fb95bf846930"><th id="H@sD" class="simple-table-header-color simple-table-header" style="width:139.5px">Джебель-Али</th><td id="vz`]" class="">ОАЭ</td><td id="Ww:K" class="">Газ</td><td id="Y;s&gt;" class="" style="width:155.3874969482422px">8695 </td><td id="D?B&gt;" class="">Крупнейшая ТЭС в мире</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81fe-bf8e-e9a4748bd7d4"><th id="H@sD" class="simple-table-header-color simple-table-header" style="width:139.5px">Туокетуо</th><td id="vz`]" class="">Китай</td><td id="Ww:K" class="">Уголь</td><td id="Y;s&gt;" class="" style="width:155.3874969482422px">6720</td><td id="D?B&gt;" class="">Крупнейшая угольная ТЭС</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-815d-86b8-dda85166c1b7"><th id="H@sD" class="simple-table-header-color simple-table-header" style="width:139.5px">Шоаиба</th><td id="vz`]" class="">Саудовская Аравия</td><td id="Ww:K" class="">Нефть</td><td id="Y;s&gt;" class="" style="width:155.3874969482422px">5600</td><td id="D?B&gt;" class="">Крупнейшая из нефтяных ТЭС. </td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81be-9161-ff8bc50ecd19"><th id="H@sD" class="simple-table-header-color simple-table-header" style="width:139.5px">Белхатувская</th><td id="vz`]" class="">Польша</td><td id="Ww:K" class="">Бурый уголь</td><td id="Y;s&gt;" class="" style="width:155.3874969482422px">5102</td><td id="D?B&gt;" class="">Крупнейшая ТЭС Европы. Крупнейшая ТЭС, работающая на буром угле</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81d8-89a2-e8e22710303d"><th id="H@sD" class="simple-table-header-color simple-table-header" style="width:139.5px">Сургутская ГРЭС-2</th><td id="vz`]" class="">РФ, ХМАО</td><td id="Ww:K" class="">Газ</td><td id="Y;s&gt;" class="" style="width:155.3874969482422px">5687</td><td id="D?B&gt;" class="">Вторая по установленной мощности газовая (и третья в целом) ТЭС в мире. Крупнейшая ТЭС России.</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-818f-908d-e4c17d663449" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81a1-a945-fd70b81207fd" class=""><strong><span style="border-bottom:0.05em solid">Крупнейшие ТЭС в России</span></strong></p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81c3-855b-d4f7f6be8592" class="">Приведен полный топ-10 в порядке убывания</p></div><div style="display:contents" dir="ltr"><table id="1c73e57c-5871-8183-bc01-f3968c9f9984" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8141-97e6-eae2029cb246"><th id="~W;r" class="simple-table-header-color simple-table-header">Электростанция</th><th id="=\Ke" class="simple-table-header-color simple-table-header">Где?</th><th id="n~So" class="simple-table-header-color simple-table-header">Топливо</th><th id="}RmT" class="simple-table-header-color simple-table-header">Установленная мощность, МВТ</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81e4-8b13-e780a98d9b6d"><th id="~W;r" class="simple-table-header-color simple-table-header">Сургутская ГРЭС-2</th><td id="=\Ke" class="">Недалеко от Сургута</td><td id="n~So" class="">Газ</td><td id="}RmT" class="">5687</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-814a-8ed7-e04ab848ee92"><th id="~W;r" class="simple-table-header-color simple-table-header">Рефтинская ГРЭС</th><td id="=\Ke" class="">пос. Рефтинский недалеко от города Асбест Свердловской области</td><td id="n~So" class="">Уголь (привозимый из Экибастузского УБ)</td><td id="}RmT" class="">3800</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81fc-bef8-c447e65f860b"><th id="~W;r" class="simple-table-header-color simple-table-header">Костромская ГРЭС</th><td id="=\Ke" class="">г. Волгореченск Костромской области</td><td id="n~So" class="">Газ</td><td id="}RmT" class="">3720</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-813d-a722-f1d11de40348"><th id="~W;r" class="simple-table-header-color simple-table-header">Пермская ГРЭС</th><td id="=\Ke" class="">г. Добрянка, Пермский край. Камское водохранилище.</td><td id="n~So" class="">Газ</td><td id="}RmT" class="">3393</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81a7-a789-e95072c5152d"><th id="~W;r" class="simple-table-header-color simple-table-header">Сургутская ГРЭС-1</th><td id="=\Ke" class="">Недалеко от Сургута.</td><td id="n~So" class="">газ</td><td id="}RmT" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81d0-b067-f7a85e95a3e5"><th id="~W;r" class="simple-table-header-color simple-table-header">Рязанская ГРЭС</th><td id="=\Ke" class="">г. Новомичуринск Рязанской области</td><td id="n~So" class="">может использовать уголь, но в основном - газ</td><td id="}RmT" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81ec-a54c-d53653b283ec"><th id="~W;r" class="simple-table-header-color simple-table-header">Киришская ГРЭС</th><td id="=\Ke" class="">г. Кириши, Ленобласть</td><td id="n~So" class="">газ</td><td id="}RmT" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81d9-92cb-cacb4c4d74cc"><th id="~W;r" class="simple-table-header-color simple-table-header">Конаковская ГРЭС</th><td id="=\Ke" class="">г. Конаково, Тверская область</td><td id="n~So" class="">газ</td><td id="}RmT" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8101-82c4-f4a904145df2"><th id="~W;r" class="simple-table-header-color simple-table-header">Ириклинская ГРЭС</th><td id="=\Ke" class="">Оренбургская область</td><td id="n~So" class="">газ</td><td id="}RmT" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8153-b582-c07248eb4016"><th id="~W;r" class="simple-table-header-color simple-table-header">Ставропольская ГРЭС</th><td id="=\Ke" class="">Ставропольский край</td><td id="n~So" class="">газ</td><td id="}RmT" class=""></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-815f-8aba-f21a2217edab" class="">Крупнейшая не ГРЭС - <strong>ТЭЦ-26</strong>, расположенная в Москве в районе Бирюлево-Западное</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81b4-87ac-c568150277a7" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="1c73e57c-5871-8126-ac42-c7b420ba7f2d" class="">Гидроэнергетика</h2></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81fa-97af-c36d37b5d4f0" class="">Принцип действия - вода, падая с большой высоты, крутит лопасти турбин</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8183-8742-c2ec654b4530" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81ee-bdea-cdc075106938" class="">Среди стран мира по выработке электроэнергии на ГЭС (относительно общей выработки) лидирует Норвегия. Там 98% электроэнергии в стране - гидро. Также этот показатель высок в таких крупных странах, как Бразилия (&gt;80%), Канада (&gt;50%), а также в Грузии, Новой Зеландии, Швеции. </p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8143-8107-e9409b9d26af" class="">В РФ около 20% электроэнергии производится на ГЭС</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81f1-9df2-cd08207b02a8" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81de-8f0a-c1aae9d724ad" class=""><em><strong>Преимущества и недостатки ГЭС?</strong></em></p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81fb-97ef-f43e945e01d6" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8103-b70d-c23e69da17b1" class="">Самые высокие плотины в мире - Цзиньпинь-1 в Китае на реке Ялунцзян (305м) и Нурекская в Таджикистане на реке Вахш (300м).</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8189-95bc-dbc9965d5bad" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8174-8b31-f3df8223700f" class=""><strong><span style="border-bottom:0.05em solid">Крупнейшие ГЭС мира:</span></strong></p></div><div style="display:contents" dir="ltr"><table id="1c73e57c-5871-8195-82df-d365430d222f" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81d1-aec0-dbdb01b58eb7"><th id="nUFW" class="simple-table-header-color simple-table-header">ГЭС</th><th id="bUKi" class="simple-table-header-color simple-table-header">Государство</th><th id="TqJa" class="simple-table-header-color simple-table-header">Река</th><th id=":xie" class="simple-table-header-color simple-table-header">Установленная мощность, МВт</th><th id="iQa[" class="simple-table-header-color simple-table-header"></th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-812a-a6c1-ceaaad01d860"><th id="nUFW" class="simple-table-header-color simple-table-header">Три ущелья</th><td id="bUKi" class="">Китай (провинция Хубэй)</td><td id="TqJa" class="">Янцзы</td><td id=":xie" class="">22500</td><td id="iQa[" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-816e-8543-f1e36e74d6e4"><th id="nUFW" class="simple-table-header-color simple-table-header">Байхэтань</th><td id="bUKi" class="">Китай (Сычуань + Юньнань)</td><td id="TqJa" class="">Янцзы</td><td id=":xie" class="">16000</td><td id="iQa[" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-819a-8cc9-e17067db8ff6"><th id="nUFW" class="simple-table-header-color simple-table-header">Итайпу</th><td id="bUKi" class="">Бразилия + Парагвай</td><td id="TqJa" class="">Парана</td><td id=":xie" class="">14000</td><td id="iQa[" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81db-b0d4-dd12b080bd2c"><th id="nUFW" class="simple-table-header-color simple-table-header">Силоду</th><td id="bUKi" class="">Китай</td><td id="TqJa" class="">Янцзы</td><td id=":xie" class="">13860</td><td id="iQa[" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-815b-9cf9-df909d967cba"><th id="nUFW" class="simple-table-header-color simple-table-header">Белу Монти</th><td id="bUKi" class="">Бразилия</td><td id="TqJa" class="">Шингу (правый приток нижней Амазонки, исток на плато Мату-Гросу)</td><td id=":xie" class="">11233</td><td id="iQa[" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8173-9a6f-cec5f5c346f1"><th id="nUFW" class="simple-table-header-color simple-table-header">Гури</th><td id="bUKi" class="">Венесуэла</td><td id="TqJa" class="">Карони (правый приток нижнего Ориноко)</td><td id=":xie" class="">10235</td><td id="iQa[" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-813d-9ff0-e50feaf83985"><th id="nUFW" class="simple-table-header-color simple-table-header">Удундэ</th><td id="bUKi" class="">Китай</td><td id="TqJa" class="">Янцзы</td><td id=":xie" class="">10200</td><td id="iQa[" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81fc-b132-e7adf22c4cee"><th id="nUFW" class="simple-table-header-color simple-table-header">Тукуруи</th><td id="bUKi" class="">Бразилия</td><td id="TqJa" class="">Токантинс (Исток на Бразильском нагорье, впадает в Атлантический океан на севере Бразилии)</td><td id=":xie" class="">8370</td><td id="iQa[" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81c6-92d7-c310455983d8"><th id="nUFW" class="simple-table-header-color simple-table-header">Сянцзяба</th><td id="bUKi" class="">Китай</td><td id="TqJa" class="">Янцзы</td><td id=":xie" class="">7798</td><td id="iQa[" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-818b-a51f-de625a8ee5f7"><th id="nUFW" class="simple-table-header-color simple-table-header">Гранд-Кули</th><td id="bUKi" class="">США, штат Вашингтон</td><td id="TqJa" class="">Колумбия</td><td id=":xie" class="">6809</td><td id="iQa[" class=""></td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81a5-ab0a-da6c8a9fe1c7" class="">Саяно-Шушенская — на 12 месте</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8123-b556-dfad7ff8f40e" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8197-8893-dfae5436d0c6" class=""><strong><span style="border-bottom:0.05em solid">Крупнейшие ГЭС России:</span></strong></p></div><div style="display:contents" dir="ltr"><table id="1c73e57c-5871-8108-af69-d7b9b49089d7" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-813e-98a0-c318b67c3837"><th id="?L;C" class="simple-table-header-color simple-table-header">ГЭС</th><th id="{kUO" class="simple-table-header-color simple-table-header">Субъект РФ</th><th id="FZ|J" class="simple-table-header-color simple-table-header">Река</th><th id="Fvaj" class="simple-table-header-color simple-table-header">Установленная мощность, МВт</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8121-b28b-f9eda8083da5"><th id="?L;C" class="simple-table-header-color simple-table-header">Саяно-Шушенская</th><td id="{kUO" class="">Хакасия</td><td id="FZ|J" class="">Енисей</td><td id="Fvaj" class="">6400</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81a6-907b-e08919e23d35"><th id="?L;C" class="simple-table-header-color simple-table-header">Красноярская</th><td id="{kUO" class="">Красноярский</td><td id="FZ|J" class="">Енисей</td><td id="Fvaj" class="">6000</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8171-8f50-e10fe7eaffb9"><th id="?L;C" class="simple-table-header-color simple-table-header">Братская</th><td id="{kUO" class="">Иркутская</td><td id="FZ|J" class="">Ангара</td><td id="Fvaj" class="">4500</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8104-890b-c5ebff2467a8"><th id="?L;C" class="simple-table-header-color simple-table-header">Усть-Илимская</th><td id="{kUO" class="">Иркутская</td><td id="FZ|J" class="">Ангара</td><td id="Fvaj" class="">3840</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81d2-9f2e-d2dc2433dc85"><th id="?L;C" class="simple-table-header-color simple-table-header">Богучанская</th><td id="{kUO" class="">Красноярский</td><td id="FZ|J" class="">Ангара</td><td id="Fvaj" class="">2997</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81f1-8c59-f5724c8a0e9f"><th id="?L;C" class="simple-table-header-color simple-table-header">Волжская</th><td id="{kUO" class="">Волгоградская</td><td id="FZ|J" class="">Волга</td><td id="Fvaj" class="">2734</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8112-a826-c4bb8fa12738"><th id="?L;C" class="simple-table-header-color simple-table-header">Жигулевская</th><td id="{kUO" class="">Самарская</td><td id="FZ|J" class="">Волга</td><td id="Fvaj" class="">2488</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8181-8576-eb795c76a95e"><th id="?L;C" class="simple-table-header-color simple-table-header">Бурейская</th><td id="{kUO" class="">Амурская</td><td id="FZ|J" class="">Бурея</td><td id="Fvaj" class="">2010</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-811e-8646-ea67c61f0457"><th id="?L;C" class="simple-table-header-color simple-table-header">Саратовская</th><td id="{kUO" class="">Саратовская</td><td id="FZ|J" class="">Волга</td><td id="Fvaj" class="">1463</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8144-8971-d60fa3c0e41c"><th id="?L;C" class="simple-table-header-color simple-table-header">Чебоксарская</th><td id="{kUO" class="">Чувашия</td><td id="FZ|J" class="">Волга</td><td id="Fvaj" class="">1370</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81a2-a342-daa25b3dba72" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81e2-8bf5-ffc3090e8e18" class="">Также существуют <strong><span style="border-bottom:0.05em solid">гидроаккумулирующие </span></strong>и <strong><span style="border-bottom:0.05em solid">приливные </span></strong>электростанции, которые иногда тоже причисляют к гидроэнергетическим объектам</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8183-ac81-c7c7ca43cdd5" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="1c73e57c-5871-81cf-8a95-d09d68d9d351" class="">АЭС</h2></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81bc-b20e-f97e57db2d0a" class="">Первая в мире АЭС, подключенная к общей электросети - Обнинская (1950 год, по инициативе И.В. Курчатова). Мощность была невелика, но начало было успешно положено.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81e5-94d5-fa7cc986db99" class="">Вторая АЭС в СССР - Сибирская (ЗАТО Томск-7 (Ныне Северск), Томская область). Она вырабатывала энергию уже во вполне промышленных масштабах и была выведена из эксплуатации только в 2008 году.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8171-bb1f-f05e04130181" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-816a-981d-e338e22e12f2" class="">Часто атомную энергетику рассматривают как зеленую, ведь в процессе эксплуатации ее негативное воздействие на окружающую среду и правда невелико. В то же время, нельзя забывать про Чернобыль (1986) и Фукусиму (2011).</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8128-b00d-c3a467a2e01e" class="">Во многих странах после 1986 года произошло (и продолжает происходить) снижение доли выработки на АЭС, сворачиваются планы по строительству новых энергоблоков. После 2011 года атомную программу сильно свернула Япония (в частности, закрыла крупнейшую в мире ГЭС Касивадзаки-Карива).</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81c2-8e33-fe279ec43d7d" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8138-9b8a-cc0df5a8ba4f" class=""><em><strong>Преимущества и недостатки АЭС?</strong></em></p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-815c-9d9b-df29035a383c" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81fa-9b83-c2ae01ad959e" class=""><strong><span style="border-bottom:0.05em solid">Страны-лидеры по количеству реакторов:</span></strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-817c-b4c6-f0fd69a60f40" class="numbered-list" start="1"><li>США - 99</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8180-934d-dec851b5f81b" class="numbered-list" start="2"><li>Франция - 58</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81b3-8a89-c58e9f968a9d" class="numbered-list" start="3"><li>Китай - 46</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81de-8df5-cb1c1f208a65" class="numbered-list" start="4"><li>Россия - 37</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-814c-91a5-eaf95621b53f" class="numbered-list" start="5"><li>Республика Корея - 24</li></ol></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81f9-8a15-f44c0b4f5e9c" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-819b-93e4-f0c164c3e49e" class="image"><a href="image%203.png"><img style="width:708px" src="image%203.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8130-98b2-e12e805ffed7" class="">В Африке - всего 2 реактора (АЭС Коберг в ЮАР), в Австралии и Океании их нет вообще</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81aa-973c-fcf63535108c" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81e7-9ad9-df0b7c3a905c" class=""><strong><span style="border-bottom:0.05em solid">Страны-лидеры по доле выработки электроэнергии на АЭС:</span></strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8188-8da0-d13d789d047b" class="numbered-list" start="1"><li>Франция (72%)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81d6-9662-e50374713045" class="numbered-list" start="2"><li>Словакия (54%)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-810d-a42d-ea0e20abaf5c" class="numbered-list" start="3"><li>Украина (53%, но сейчас вопросики)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8161-b512-d7dbfe0bf890" class="numbered-list" start="4"><li>Венгрия (49%)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8145-bcc8-fadd48e06569" class="numbered-list" start="5"><li>Бельгия (48%)</li></ol></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-814e-b14d-e7483501feee" class="">Первая из неевропейских - Армения (11 место, 28%) и Южная Корея (12 место, 26%)</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81a3-8f52-ebc064fffbcd" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8172-b7e9-dd011b1cdcf6" class=""><strong><span style="border-bottom:0.05em solid">Некоторые из крупнейших АЭС в мире:</span></strong></p></div><div style="display:contents" dir="ltr"><table id="1c73e57c-5871-815a-9691-f29cfb667faf" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81e4-8630-c34f851dd5e9"><th id="K^N\" class="simple-table-header-color simple-table-header">АЭС</th><th id="Pjjs" class="simple-table-header-color simple-table-header" style="width:126.22500610351562px">Государство</th><th id="gOYX" class="simple-table-header-color simple-table-header" style="width:114.28750610351562px">Количество энергоблоков</th><th id="=yD:" class="simple-table-header-color simple-table-header" style="width:125.01249694824219px">Установленная мощность, МВт</th><th id="mBc}" class="simple-table-header-color simple-table-header">Комментарии</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8153-9d50-cae191fea0d0"><th id="K^N\" class="simple-table-header-color simple-table-header">Фукусима 1 и 2</th><td id="Pjjs" class="" style="width:126.22500610351562px">Япония</td><td id="gOYX" class="" style="width:114.28750610351562px">6</td><td id="=yD:" class="" style="width:125.01249694824219px">8414 в 2010 году</td><td id="mBc}" class="">В 2011 году в результате землетрясения и цунами 4 из 6 энергоблоков получили значительные повреждения. Сейчас не эксплуатируется.</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8117-a523-e16b5a6ee43e"><th id="K^N\" class="simple-table-header-color simple-table-header">Касивадзаки-Карива</th><td id="Pjjs" class="" style="width:126.22500610351562px">Япония</td><td id="gOYX" class="" style="width:114.28750610351562px">7</td><td id="=yD:" class="" style="width:125.01249694824219px">8212 в 2010 году. Сейчас 7965</td><td id="mBc}" class="">Остановлена в 2011 году для проверки, С тех пор так и не запущена обратно (вроде), хотя постоянно планируется</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81e3-8bbc-c9288c3c5011"><th id="K^N\" class="simple-table-header-color simple-table-header">Кори</th><td id="Pjjs" class="" style="width:126.22500610351562px">Республика Корея, рядом с г. Пусан</td><td id="gOYX" class="" style="width:114.28750610351562px">7</td><td id="=yD:" class="" style="width:125.01249694824219px">7847</td><td id="mBc}" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81ee-a2d0-e05a8ff8733d"><th id="K^N\" class="simple-table-header-color simple-table-header">Ханул</th><td id="Pjjs" class="" style="width:126.22500610351562px">Республика Корея</td><td id="gOYX" class="" style="width:114.28750610351562px">7</td><td id="=yD:" class="" style="width:125.01249694824219px">7268</td><td id="mBc}" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8197-a6e4-e9e1841ce974"><th id="K^N\" class="simple-table-header-color simple-table-header">Брюс</th><td id="Pjjs" class="" style="width:126.22500610351562px">Канада</td><td id="gOYX" class="" style="width:114.28750610351562px">8</td><td id="=yD:" class="" style="width:125.01249694824219px">6610</td><td id="mBc}" class=""></td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-8120-a76b-e23aea8a3509"><th id="K^N\" class="simple-table-header-color simple-table-header">Хунъяньхе</th><td id="Pjjs" class="" style="width:126.22500610351562px">Китай, провинция Ляонин</td><td id="gOYX" class="" style="width:114.28750610351562px">6</td><td id="=yD:" class="" style="width:125.01249694824219px">6710</td><td id="mBc}" class="">Крупнейшая в Поднебесной</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81bf-8a2d-fd054953d805"><th id="K^N\" class="simple-table-header-color simple-table-header">Запорожская</th><td id="Pjjs" class="" style="width:126.22500610351562px">Украина (?)</td><td id="gOYX" class="" style="width:114.28750610351562px">6</td><td id="=yD:" class="" style="width:125.01249694824219px">6000</td><td id="mBc}" class="">С территориальной принадлежностью вопросики. В 2022 году остановлена</td></tr></div><div style="display:contents" dir="ltr"><tr id="1c73e57c-5871-81e0-a1b6-d9f9c868238c"><th id="K^N\" class="simple-table-header-color simple-table-header">Гравлин</th><td id="Pjjs" class="" style="width:126.22500610351562px">Франция (на побережье Ла-Манша, недалеко от границы с Бельгией)</td><td id="gOYX" class="" style="width:114.28750610351562px">6</td><td id="=yD:" class="" style="width:125.01249694824219px">5460</td><td id="mBc}" class="">С 2022 года крупнейшая АЭС Европы. Крупнейшая во Франции</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81df-8bb8-c75054bad5bf" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81c3-a689-ddd46f8b409a" class=""><strong><span style="border-bottom:0.05em solid">АЭС России (все):</span></strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81eb-992b-cadc024d8458" class="numbered-list" start="1"><li>Балаковская (г. Балаково, Саратовская)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8181-94f7-fed692403c73" class="numbered-list" start="2"><li>Белоярская (г. Заречный, Свердловская область)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-813e-b225-ff9bb0263b19" class="numbered-list" start="3"><li>Билибинская (г. Билибино на Чукотке)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-813f-9fec-eba14ebc8762" class="numbered-list" start="4"><li>Калининская (г. Удомля, Тверская)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81cf-9cc1-dab130effa82" class="numbered-list" start="5"><li>Кольская (г. Полярные Зори, Мурманская)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-814a-adde-d97904573b97" class="numbered-list" start="6"><li>Курская (г. Курчатов, Курская)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-817b-8c34-fa9db621f8cd" class="numbered-list" start="7"><li>Ленинградская (г. Сосновый Бор)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81cf-97ff-f40afbea5d6c" class="numbered-list" start="8"><li>Нововоронежская (г. Нововоронеж, Воронежская)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81b8-b403-fa4300499991" class="numbered-list" start="9"><li>Ростовская (г. Волгодонск)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81fa-bc8a-d098179107a6" class="numbered-list" start="10"><li>Смоленская (г. Десногорск)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81e8-b05e-ebe1e4aff5a1" class="numbered-list" start="11"><li>Академик Ломоносов (ПЛАВУЧАЯ, самая маленькая в мире, г. Певек)</li></ol></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81c6-9514-f643e2296e32" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81e9-9934-fd684fe6dcbb" class="">Также есть ГНЦ НИИАР в г. Димитровград Ульяновской области, которая вроде как подпитывает городскую электросеть.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81bb-aea8-d19df2a9dc14" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81d7-aee9-d5f60d097eaf" class="">Мощность крупных АЭС России - 4000 или 3500 МВт, т.к. энергоблоки типовые, в отличие, от ГЭС, например.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81b2-9324-de1069a1af77" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="1c73e57c-5871-81d0-88b9-ce7202c2d4ce" class="">Ветровая</h2></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-8198-9be7-caec7b87a275" class="image" style="text-align:left"><a href="image%204.png"><img style="width:432px" src="image%204.png"/></a><figcaption>Активно развивается в мире</figcaption></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8122-b10b-f2ee99116ba4" class=""><em><strong>Преимущества и недостатки?</strong></em></p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8192-b7a9-ed5eb1b28afe" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-813e-9daf-f6502fe465f9" class="">Дания - уже более половины электроэнергии в стране производится на ВЭС.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81d0-a092-f0ba359f72b1" class="">Также в Ирландии, Португалии, Германии (!) - больше четверти.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81a3-8ffe-c1cda0a321b9" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-818c-ac81-e77ebf8912d6" class=""><em><strong>Почему, например, Швейцария не переходит на Ветровую электроэнергию?</strong></em></p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81ca-9e8f-d609f74a18a9" class=""><em><strong>А Восточный Китай?</strong></em></p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81f5-b707-d5e9e590832c" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-816f-8941-cb584d1561c1" class="">Крупнейший ветропарк мира - Ганьсу в Китае в пустыне Гоби (установленная мощность - более 10000 МВт, из них 7865 реально используется).</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-810d-a9ed-c898f24939f8" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81e8-8dd7-e1ff4b26e0c8" class=""><strong><span style="border-bottom:0.05em solid">В России:</span></strong></p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81ac-8d4f-e58722bd0586" class="">Крупнейшая ВЭС - Кочубеевская в Ставрополье (210 МВт)</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-818a-bb89-e87fc14267e9" class="">На втором месте - Кольская (является крупнейшей в мире за полярным кругом)</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8157-a2ae-d974a8eb8dd0" class="">В целом эта отрасль - скорее прерогатива Южных степных регионов страны (Ростовская, Волгоградская, Астраханская, Ставропольский, Калмыкия, Адыгея)</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8141-9a12-e4e63cc33966" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="1c73e57c-5871-8192-8fe3-f477635fbc4f" class="">Солнечная</h2></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81ff-9e03-dff12ea2a210" class="image" style="text-align:left"><a href="image%205.png"><img style="width:336px" src="image%205.png"/></a><figcaption>Развивается еще быстрее!</figcaption></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81cc-9ca7-fb9bf8e1ad04" class=""><em><strong>Преимущества и недостатки?</strong></em></p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-816a-ba60-cf83bdb36c91" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8132-a16d-d5aa481779fc" class="">Тройка лидеров по выработке (в Абсолютных значениях) - Китай, США и Япония.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81c5-8d00-c6db41f330ce" class="">Лидеры по выработке (в относительных значениях) - Намибия (Четверть всей электроэнергии в стране!), Палестина, Люксембург и Чили, Йемен (&gt; 17%)</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8189-a95c-e85b52e79e38" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8176-89a2-cdbf53001f30" class="">Крупнейшая СЭС в мире - тоже в Китае (солнечный парк Тэнгер, 1547 МВт при площади в 43 квадратных километра)</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8193-8fe3-d49135a8ed50" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81b6-810a-def2f10837c9" class=""><strong><span style="border-bottom:0.05em solid">В России:</span></strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-817b-a854-c41d15f26853" class="numbered-list" start="1"><li>Аршанская в Калмыкии (115 МВт)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81fc-b868-f546b62d71dd" class="numbered-list" start="2"><li>Перово в Крыму (105)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8145-88a7-f4465e8d147e" class="numbered-list" start="3"><li>Старомарьевская (Ставропольский)</li></ol></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8120-afbf-df2b1cb35b1d" class="">Очевидно, что это тоже прерогатива южных регионов.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-819e-abbe-de5e56b691f2" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="1c73e57c-5871-81cf-9bd4-fe648ae74a86" class="">ГеоТЭС</h2></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81eb-b443-de933bbdcbf4" class=""><em><strong>А минусы будут?</strong></em></p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81cd-b29e-d81f78e7a06f" class="">Лидеры по выработке: США, Индонезия, Филиппины, Новая Зеландия, Турция</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81c9-bf12-f3eef2526829" class="">Также Исландия (лидер в относительных значениях), Кения, Танзания, страны Центральной Америки</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-813c-9b36-e279bd37a7d8" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81e4-923f-eda37eae468d" class="">В РФ - На Камчатке (крупнейшая - Мутновская, 50 МВт. Также есть Верхне-Мутновская и Паужетская)</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-814c-86bf-fd9efe447dc1" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="1c73e57c-5871-819d-b729-d5140dc239c7" class="">Энергия биомассы</h2></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8150-ad36-fcba8e8f4f70" class="">Альтернативный источник энергии, но далеко не всегда экологичный!!! (Топить печь дровами - тоже использование энергии биомассы)</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81a1-802f-d2fb9c55af1f" class="">Такие страны, как Кения и Нигер используют энергию биомассы для примерно 89% отопления и приготовления пищи.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81aa-8d90-fb77da68d9c3" class="">Более прогрессивная вариация - получение биогаза из навоза (лидеры в этой сфере - Китай и Бразилия).</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81ab-90c6-de6de68ae9de" class="">Ещё — Лэндфилл-газ (landfill - свалка). В основном в Европе и США, но во всем мире этот вид производства электроэнергии дает около 4000 МВт, то есть как одна АЭС.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-810e-88b8-f83e4bbcae74" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="1c73e57c-5871-815b-94b1-dbe92032c250" class="">Задачи</h2></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81d1-adf9-f508cbb43d32" class=""><a href="https://www.edburo.ru/task/view?id=25">https://www.edburo.ru/task/view?id=25</a></p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81ef-a9f7-d33806373529" class=""><a href="https://www.edburo.ru/task/view?id=328">https://www.edburo.ru/task/view?id=328</a></p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8192-a2d3-fd24400a850d" class=""><a href="https://www.edburo.ru/task/view?id=176">https://www.edburo.ru/task/view?id=176</a></p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
